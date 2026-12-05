@@ -3,72 +3,93 @@
 <head>
 <style>
     body{
-        font-family: Arial;
-        margin: 0px;
-        padding: 0px;
+        background-image: url(background.jpg);
+        background-size: cover;
+        font-family: Monotype Corsiva;
         text-align: center;
-        color: #440088;
     }
-    header{
-        background-color: #eeddff;
-        padding: 15px;
-    }
-    nav{
-        margin: 10px;
-        text-decoration: none;
-        font-weight: bold;
-        color: #440088;
-    }
-    main{
-        display:flex; 
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 30px;
-        padding: 30px; 
-    }
-    article{
-        background-color: #f0f0f0;
-        border-radius: 12px;
+    .traficlight{
+        width: 150px;
+        height: 400px;
+        background-color: #333;
+        border-radius: 30px;
         padding: 20px;
-        width: 30%;
-        min-width: 320px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;  
+        justify-content: space-between;
+        align-items: center;
     }
-    video{
-        width: 200px;
+    .light{
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: gray;
     }
-    .trial{
-        width: 400px;
+    .text{
+        font-size: 60px;
+        font-weight: bold;
+        margin-top: 20px;
     }
-    footer{
-        background-color: #eeddff;
-        padding: 15px;
-        font-size: 14px;
+    .stop{
+        display: none;
+    }
+    .wait{
+        display: none;
+    }
+    .go{
+        display: none;
+    }
+    .info{
+        width: 50%;
+        max-height: 500px;
+        margin: 20px auto;
+        background-color: rgba(230,230,230,0.8);
+        border: 2px solid #4CAF50;
+        border-radius: 15px;
+        font-size: 50px;
+        overflow: auto;
+    }
+    .info::-webkit-scrollbar{
+        width: 20px;
+    }
+    .info::-webkit-scrollbar-thumb{
+        background-color: lightblue;
+    }
+    .info::-webkit-scrollbar-track{
+        background-color: gold;
+    }
+    @media (max-width: 2000px){
+        .red {background: red;} .stop {display: block; color: red;} .info {display: none;}
+    }
+    @media (min-width: 2001px) and (max-width: 3000px){
+        .yellow {background: yellow;} .wait {display: block; color: yellow;} .info {display: none;}
+    }
+    @media (min-width: 3001px) {
+        .green {background: green;} .go {display: block; color: green;} .info {display: block;}
     }
 </style>
+</head>
 <body>
-    <header>
-        <h1>про нас</h1>
-    <nav>
-    <a href="">курси</a>
-    <a href="">головна</a>
-    <a href="">контакти</a>    
-    </nav>
-    </header>
-    <main>
-        <article>
-         <video controls src="video_trial.mp4" class="trial"></video>
-         <p>Пробне заняття — це знайомство зі світом програмування, де ми крок за кроком створюємо свій перший сайт і знайомимось із HTML, CSS та JavaScript</p>
-        </article>
-        <article>
-            <video controls src="video1.mp4"></video>
-            <video controls src="video2.mp4"></video>
-            <video controls src="video3.mp4"></video>
-            <video controls src="video4.mp4"></video>
-            <p>Наші учні створюють власні проєкти вже після кількох занять. Це перші сайти, ігри та інтерактивні сторінки — гордість Web Universe!</p>
-        </article>
-    </main>
-  <footer>
-    <p>© 2025 Web Universe — всі права захищені</p>
-  </footer>
+<div class="traficlight">
+    <div class="light red"></div>
+    <div class="light yellow"></div>
+    <div class="light green"></div>
+</div>
+<div class="text stop">STOP</div>
+<div class="text wait">WAIT</div>
+<div class="text go">GOOOOO</div>
+<div class="info">
+<strong>Безпека на дорозі — це важливо!</strong><br><br>
+Переходь дорогу тільки на зелене світло. Не поспішай — навіть коли машин немає поблизу.
+Завжди дивись ліворуч і праворуч перед тим, як ступити на перехід.
+Не користуйся телефоном під час переходу — уважність може врятувати життя.
+За статистикою, щороку понад <strong>30% дорожніх аварій</strong> стаються через неуважність пішоходів.
+Будь прикладом для інших і пам’ятай: безпека починається з тебе!<br>
+Головні правила:<br>
+Переходь дорогу тільки на зелене світло.<br>
+Дивись по сторонах перед переходом.<br>
+Не користуйся телефоном на переході.<br>
+Будь уважним — це збереже життя!</div>
 </body>
 </html>
